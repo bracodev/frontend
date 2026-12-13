@@ -1,0 +1,37 @@
+---
+interface Props {
+  slotPart?: "left" | "actions";
+}
+
+const { slotPart = "left" } = Astro.props;
+---
+
+{slotPart === "left" ? (
+  <div>
+    <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span>
+      Ajustes del Sistema y Proveedores
+    </h1>
+    <p class="text-xs text-slate-400 mt-0.5">
+      Configuración de APIs de localización, claves de modelos LLM y parámetros
+      por defecto
+    </p>
+  </div>
+) : (
+  <Fragment>
+    <button
+      id="settingsResetDefaultsBtn"
+      type="button"
+      class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition"
+    >
+      Restaurar valores
+    </button>
+    <button
+      id="settingsSaveAllBtn"
+      type="button"
+      class="text-xs font-semibold px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition shadow-lg shadow-indigo-950/50"
+    >
+      Guardar ajustes
+    </button>
+  </Fragment>
+)}

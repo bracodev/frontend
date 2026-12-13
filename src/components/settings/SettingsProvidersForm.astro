@@ -1,0 +1,187 @@
+---
+---
+
+<section class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-lg space-y-4">
+  <div class="border-b border-slate-800 pb-3">
+    <h2 class="text-base font-bold text-white flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+      Proveedores de Modelos LLM (Local y Cloud)
+    </h2>
+    <p class="text-xs text-slate-400 mt-0.5">
+      Define endpoints, claves API y modelos predeterminados para cada motor de
+      traducción
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">
+        Ollama Local
+      </h3>
+      <div>
+        <label
+          for="settingOllamaUrl"
+          class="block text-[11px] text-slate-400 mb-1"
+        >
+          Endpoint URL
+        </label>
+        <input
+          id="settingOllamaUrl"
+          type="url"
+          value="http://localhost:11434"
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono"
+        />
+      </div>
+      <div>
+        <label
+          for="settingOllamaModel"
+          class="block text-[11px] text-slate-400 mb-1"
+        >
+          Modelo por defecto
+        </label>
+        <input
+          id="settingOllamaModel"
+          type="text"
+          value="bracodev/bdev-weblate-i18n-es:latest"
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono"
+        />
+      </div>
+    </div>
+
+    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300">
+        Google AI Studio (Gemini)
+      </h3>
+      <div>
+        <label
+          for="settingGeminiKey"
+          class="block text-[11px] text-slate-400 mb-1"
+        >
+          API Key
+        </label>
+        <input
+          id="settingGeminiKey"
+          type="password"
+          placeholder="AIzaSy..."
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono"
+        />
+      </div>
+      <div>
+        <label
+          for="settingGeminiModel"
+          class="block text-[11px] text-slate-400 mb-1"
+        >
+          Modelo por defecto
+        </label>
+        <input
+          id="settingGeminiModel"
+          type="text"
+          value="gemini-2.5-flash"
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono"
+        />
+      </div>
+    </div>
+
+    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-purple-300">
+        OpenRouter
+      </h3>
+      <div>
+        <label
+          for="settingOpenrouterKey"
+          class="block text-[11px] text-slate-400 mb-1"
+        >
+          API Key
+        </label>
+        <input
+          id="settingOpenrouterKey"
+          type="password"
+          placeholder="sk-or-v1-..."
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono"
+        />
+      </div>
+      <div>
+        <label
+          for="settingOpenrouterModel"
+          class="block text-[11px] text-slate-400 mb-1"
+        >
+          Modelo por defecto
+        </label>
+        <input
+          id="settingOpenrouterModel"
+          type="text"
+          value="qwen/qwen-2.5-72b-instruct:free"
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono"
+        />
+      </div>
+    </div>
+
+    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">
+        Mistral AI
+      </h3>
+      <div>
+        <label
+          for="settingMistralKey"
+          class="block text-[11px] text-slate-400 mb-1"
+        >
+          API Key
+        </label>
+        <input
+          id="settingMistralKey"
+          type="password"
+          placeholder="Clave Mistral..."
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono"
+        />
+      </div>
+      <div>
+        <label
+          for="settingMistralModel"
+          class="block text-[11px] text-slate-400 mb-1"
+        >
+          Modelo por defecto
+        </label>
+        <input
+          id="settingMistralModel"
+          type="text"
+          value="mistral-small-latest"
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono"
+        />
+      </div>
+    </div>
+
+    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300">
+        DeepSeek
+      </h3>
+      <div>
+        <label
+          for="settingDeepseekKey"
+          class="block text-[11px] text-slate-400 mb-1"
+        >
+          API Key
+        </label>
+        <input
+          id="settingDeepseekKey"
+          type="password"
+          placeholder="sk-..."
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono"
+        />
+      </div>
+      <div>
+        <label
+          for="settingDeepseekModel"
+          class="block text-[11px] text-slate-400 mb-1"
+        >
+          Modelo por defecto
+        </label>
+        <input
+          id="settingDeepseekModel"
+          type="text"
+          value="deepseek-chat"
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono"
+        />
+      </div>
+    </div>
+  </div>
+</section>

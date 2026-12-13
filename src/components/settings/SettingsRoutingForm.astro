@@ -1,0 +1,98 @@
+---
+---
+
+<section class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-lg space-y-4">
+  <div class="border-b border-slate-800 pb-3">
+    <h2 class="text-base font-bold text-white flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+      Enrutamiento, Umbrales y Prompt Técnico
+    </h2>
+    <p class="text-xs text-slate-400 mt-0.5">
+      Reglas globales de concurrencia, tiempos límite y directrices del sistema
+      para localización i18n
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div>
+      <label
+        for="settingLongThreshold"
+        class="block text-xs font-medium text-slate-400 mb-1.5"
+      >
+        Umbral cadena larga (caracteres)
+      </label>
+      <input
+        id="settingLongThreshold"
+        type="number"
+        min="40"
+        max="2000"
+        value="160"
+        class="dark-input w-full rounded-lg px-3 py-2 text-xs font-mono"
+      />
+    </div>
+
+    <div>
+      <label
+        for="settingSlowWarningSec"
+        class="block text-xs font-medium text-slate-400 mb-1.5"
+      >
+        Alerta de lentitud (segundos)
+      </label>
+      <input
+        id="settingSlowWarningSec"
+        type="number"
+        min="5"
+        max="120"
+        value="15"
+        class="dark-input w-full rounded-lg px-3 py-2 text-xs font-mono"
+      />
+    </div>
+
+    <div>
+      <label
+        for="settingDefaultBatchLimit"
+        class="block text-xs font-medium text-slate-400 mb-1.5"
+      >
+        Tamaño de lote por defecto
+      </label>
+      <input
+        id="settingDefaultBatchLimit"
+        type="number"
+        min="1"
+        max="100"
+        value="10"
+        class="dark-input w-full rounded-lg px-3 py-2 text-xs font-mono"
+      />
+    </div>
+
+    <div>
+      <label
+        for="settingTargetLocaleLabel"
+        class="block text-xs font-medium text-slate-400 mb-1.5"
+      >
+        Variante regional objetivo
+      </label>
+      <input
+        id="settingTargetLocaleLabel"
+        type="text"
+        value="Español neutro técnico (es-ES / es-419)"
+        class="dark-input w-full rounded-lg px-3 py-2 text-xs"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label
+      for="settingSystemPrompt"
+      class="block text-xs font-medium text-slate-400 mb-1.5"
+    >
+      Instrucciones globales de localización (System Prompt)
+    </label>
+    <textarea
+      id="settingSystemPrompt"
+      rows="4"
+      class="dark-input w-full rounded-lg p-3 text-xs font-mono leading-relaxed"
+      placeholder="Preserva placeholders ({0}, %s, {{var}}), etiquetas HTML y sintaxis plural ICU/pipe sin alterar identificadores técnicos..."
+    ></textarea>
+  </div>
+</section>
