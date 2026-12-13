@@ -1,0 +1,22 @@
+.wb-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.wb-scroll::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.wb-scroll::-webkit-scrollbar-thumb {
+    background: rgba(71, 85, 105, 0.75);
+    border-radius: 9999px;
+}
+
+.wb-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.95);
+}
+
+.wb-card-error {
+    border-color: rgb(244 63 94) !important;
+    box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.45);
+}
