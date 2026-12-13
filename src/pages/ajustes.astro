@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SettingsHeader from "../components/settings/SettingsHeader.astro";
+import SettingsPlatformsForm from "../components/settings/SettingsPlatformsForm.astro";
+import SettingsProvidersForm from "../components/settings/SettingsProvidersForm.astro";
+import SettingsRoutingForm from "../components/settings/SettingsRoutingForm.astro";
+---
+
+<BaseLayout title="Ajustes • AI Multi-LLM Localizer">
+  <SettingsHeader slotPart="left" slot="header-left" />
+  <SettingsHeader slotPart="actions" slot="header-actions" />
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <SettingsPlatformsForm />
+    <SettingsProvidersForm />
+    <SettingsRoutingForm />
+  </main>
+
+  <script>
+    import "../scripts/settings/app";
+  </script>
+</BaseLayout>
