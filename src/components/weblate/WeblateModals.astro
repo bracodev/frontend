@@ -1,0 +1,552 @@
+<div
+  id="wbProjectModal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+>
+  <div class="w-full max-w-2xl rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+      <h2 id="wbProjectModalTitle" class="text-lg font-semibold text-white">
+        Nuevo Proyecto Weblate
+      </h2>
+      <button
+        type="button"
+        data-close-modal="wbProjectModal"
+        class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+      >
+        ✕
+      </button>
+    </div>
+
+    <form
+      id="wbProjectForm"
+      class="max-h-[82vh] space-y-4 overflow-y-auto px-6 py-5 wb-scroll"
+    >
+      <input type="hidden" id="wbProjectEditMode" value="create" />
+
+      <div
+        id="wbRemoteProjectSearchBox"
+        class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5"
+      >
+        <label
+          for="wbRemoteProjectQuery"
+          class="mb-1.5 block text-xs font-medium text-slate-300"
+        >
+          Buscar proyecto remoto en Weblate (opcional)
+        </label>
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="wbRemoteProjectQuery"
+            placeholder="Ej. galette, glpi, nextcloud..."
+            class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+          />
+          <button
+            type="button"
+            id="wbBtnSearchRemoteProjects"
+            class="shrink-0 rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700"
+          >
+            Buscar
+          </button>
+        </div>
+        <div
+          id="wbRemoteProjectResults"
+          class="mt-2 hidden max-h-36 space-y-1 overflow-y-auto wb-scroll"
+        ></div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            for="wbProjectSlugInput"
+            class="mb-1 block text-xs font-medium text-slate-300"
+          >
+            Slug del proyecto *
+          </label>
+          <input
+            type="text"
+            id="wbProjectSlugInput"
+            required
+            placeholder="ej. galette"
+            class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label
+            for="wbProjectNameInput"
+            class="mb-1 block text-xs font-medium text-slate-300"
+          >
+            Nombre visible
+          </label>
+          <input
+            type="text"
+            id="wbProjectNameInput"
+            placeholder="Se completa desde Weblate si se deja vacío"
+            class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="sm:col-span-2">
+          <label
+            for="wbProjectUrlInput"
+            class="mb-1 block text-xs font-medium text-slate-300"
+          >
+            URL instancia Weblate (opcional)
+          </label>
+          <input
+            type="url"
+            id="wbProjectUrlInput"
+            placeholder="https://hosted.weblate.org/projects/mi-proyecto/"
+            class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label
+            for="wbProjectLangInput"
+            class="mb-1 block text-xs font-medium text-slate-300"
+          >
+            Idioma objetivo
+          </label>
+          <input
+            type="text"
+            id="wbProjectLangInput"
+            value="es"
+            required
+            class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label
+          for="wbProjectAiContextInput"
+          class="mb-1 block text-xs font-medium text-slate-300"
+        >
+          Contexto de dominio e instrucciones IA para este proyecto
+        </label>
+        <textarea
+          id="wbProjectAiContextInput"
+          rows="3"
+          placeholder="Describe la terminología, tono neutro, dominio técnico o reglas que el modelo debe respetar..."
+          class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+        ></textarea>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+        <div>
+          <label
+            for="wbProjectBatchSizeInput"
+            class="mb-1 block text-xs font-medium text-slate-300"
+          >
+            Tamaño de lote
+          </label>
+          <input
+            type="number"
+            id="wbProjectBatchSizeInput"
+            min="1"
+            max="100"
+            value="5"
+            required
+            class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label
+            for="wbProjectConcurrencyInput"
+            class="mb-1 block text-xs font-medium text-slate-300"
+          >
+            Concurrencia
+          </label>
+          <input
+            type="number"
+            id="wbProjectConcurrencyInput"
+            min="1"
+            max="20"
+            value="2"
+            required
+            class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label
+            for="wbProjectDelayInput"
+            class="mb-1 block text-xs font-medium text-slate-300"
+          >
+            Delay lotes (ms)
+          </label>
+          <input
+            type="number"
+            id="wbProjectDelayInput"
+            min="0"
+            step="100"
+            value="500"
+            required
+            class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 border-t border-slate-800 pt-4">
+        <button
+          type="button"
+          data-close-modal="wbProjectModal"
+          class="rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          id="wbBtnSaveProject"
+          class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+        >
+          Guardar Proyecto
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div
+  id="wbImportComponentsModal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+>
+  <div class="w-full max-w-3xl rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+      <div>
+        <h2 class="text-lg font-semibold text-white">
+          Importar Componentes desde Weblate
+        </h2>
+        <p id="wbImportProjectSubtitle" class="text-xs text-slate-400">
+          Proyecto seleccionado
+        </p>
+      </div>
+      <button
+        type="button"
+        data-close-modal="wbImportComponentsModal"
+        class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="space-y-4 px-6 py-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <input
+          type="text"
+          id="wbRemoteComponentSearchInput"
+          placeholder="Filtrar componentes por nombre o slug..."
+          class="min-w-[220px] flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+        />
+        <button
+          type="button"
+          id="wbBtnSearchRemoteComponents"
+          class="rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700"
+        >
+          Consultar Weblate
+        </button>
+        <button
+          type="button"
+          id="wbBtnImportAllComponents"
+          class="rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+        >
+          Importar Todos
+        </button>
+      </div>
+
+      <div
+        id="wbRemoteComponentsList"
+        class="max-h-80 space-y-2 overflow-y-auto rounded-xl border border-slate-800 bg-slate-950/70 p-3 wb-scroll"
+      >
+        <p class="py-8 text-center text-xs text-slate-400">
+          Presiona "Consultar Weblate" para listar los componentes remotos.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-slate-800 pt-4">
+        <span id="wbSelectedComponentsCounter" class="text-xs text-slate-400">
+          0 seleccionados
+        </span>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            data-close-modal="wbImportComponentsModal"
+            class="rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800"
+          >
+            Cerrar
+          </button>
+          <button
+            type="button"
+            id="wbBtnImportSelectedComponents"
+            class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+          >
+            Importar Seleccionados
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  id="wbComponentConfigModal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+>
+  <div class="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+      <div>
+        <h2 class="text-lg font-semibold text-white">Configurar Componente</h2>
+        <p id="wbComponentConfigSubtitle" class="text-xs text-slate-400">
+          Herencia desde proyecto padre
+        </p>
+      </div>
+      <button
+        type="button"
+        data-close-modal="wbComponentConfigModal"
+        class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+      >
+        ✕
+      </button>
+    </div>
+
+    <form id="wbComponentConfigForm" class="space-y-4 px-6 py-5">
+      <input type="hidden" id="wbCompConfigSlug" />
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            for="wbCompConfigName"
+            class="mb-1 block text-xs font-medium text-slate-300"
+          >
+            Nombre
+          </label>
+          <input
+            type="text"
+            id="wbCompConfigName"
+            required
+            class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label
+            for="wbCompConfigLang"
+            class="mb-1 block text-xs font-medium text-slate-300"
+          >
+            Idioma objetivo
+          </label>
+          <input
+            type="text"
+            id="wbCompConfigLang"
+            required
+            class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+        <p class="mb-2.5 text-xs text-slate-400">
+          Deja un campo vacío para heredar automáticamente el valor configurado
+          en el proyecto.
+        </p>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label
+              for="wbCompConfigBatchSize"
+              class="mb-1 block text-xs font-medium text-slate-300"
+            >
+              Lote
+            </label>
+            <input
+              type="number"
+              id="wbCompConfigBatchSize"
+              min="1"
+              max="100"
+              placeholder="Heredado"
+              class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label
+              for="wbCompConfigConcurrency"
+              class="mb-1 block text-xs font-medium text-slate-300"
+            >
+              Concurrencia
+            </label>
+            <input
+              type="number"
+              id="wbCompConfigConcurrency"
+              min="1"
+              max="20"
+              placeholder="Heredado"
+              class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label
+              for="wbCompConfigDelay"
+              class="mb-1 block text-xs font-medium text-slate-300"
+            >
+              Delay (ms)
+            </label>
+            <input
+              type="number"
+              id="wbCompConfigDelay"
+              min="0"
+              step="100"
+              placeholder="Heredado"
+              class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 border-t border-slate-800 pt-4">
+        <button
+          type="button"
+          data-close-modal="wbComponentConfigModal"
+          class="rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+        >
+          Guardar Cambios
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div
+  id="wbLiveExecutionModal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+>
+  <div class="w-full max-w-3xl rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+      <div>
+        <h2 id="wbLiveModalTitle" class="text-lg font-semibold text-white">
+          Ejecución de Traducción Automática
+        </h2>
+        <p id="wbLiveModalSubtitle" class="text-xs text-slate-400">
+          Sincronizando con Weblate...
+        </p>
+      </div>
+      <span
+        id="wbLiveStatusBadge"
+        class="rounded-full bg-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-300"
+      >
+        En ejecución
+      </span>
+    </div>
+
+    <div class="space-y-4 px-6 py-5">
+      <div>
+        <div class="mb-1.5 flex items-center justify-between text-xs">
+          <span id="wbLiveBatchLabel" class="font-medium text-slate-300">
+            Lote 0 de 0
+          </span>
+          <span id="wbLivePercentLabel" class="font-semibold text-emerald-400">
+            0%
+          </span>
+        </div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div
+            id="wbLiveProgressBar"
+            class="h-full w-0 rounded-full bg-emerald-500 transition-all duration-300"
+          ></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+          <p class="text-[11px] text-slate-400">Traducidas</p>
+          <p
+            id="wbLiveTranslatedCount"
+            class="mt-0.5 text-xl font-bold text-emerald-400"
+          >
+            0
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+          <p class="text-[11px] text-slate-400">Fallidas</p>
+          <p
+            id="wbLiveFailedCount"
+            class="mt-0.5 text-xl font-bold text-rose-400"
+          >
+            0
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+          <p class="text-[11px] text-slate-400">Tiempo transcurrido</p>
+          <p
+            id="wbLiveElapsedText"
+            class="mt-0.5 text-xl font-bold text-slate-200"
+          >
+            0.0s
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="mb-1.5 flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-300">
+            Registro de eventos en vivo
+          </span>
+          <span
+            id="wbLiveCycleIdLabel"
+            class="font-mono text-[11px] text-slate-500"
+          >
+            Ciclo #--
+          </span>
+        </div>
+        <div
+          id="wbLiveLogsContainer"
+          class="h-56 space-y-1.5 overflow-y-auto rounded-xl border border-slate-800 bg-slate-950 p-3 font-mono text-xs text-slate-300 wb-scroll"
+        ></div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 border-t border-slate-800 pt-4">
+        <button
+          type="button"
+          id="wbBtnStopLiveCycle"
+          class="rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500"
+        >
+          Detener Proceso
+        </button>
+        <button
+          type="button"
+          id="wbBtnCloseLiveModal"
+          disabled
+          class="rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-400 enabled:text-white enabled:hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Cerrar Ventana
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  id="wbCycleDetailModal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+>
+  <div class="w-full max-w-2xl rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+      <h2 id="wbCycleDetailTitle" class="text-lg font-semibold text-white">
+        Detalle del Ciclo
+      </h2>
+      <button
+        type="button"
+        data-close-modal="wbCycleDetailModal"
+        class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+      >
+        ✕
+      </button>
+    </div>
+    <div
+      id="wbCycleDetailBody"
+      class="max-h-[75vh] space-y-4 overflow-y-auto px-6 py-5 text-xs text-slate-300 wb-scroll"
+    ></div>
+  </div>
+</div>

@@ -1,37 +1,98 @@
 ---
 interface Props {
-  slotPart?: "left" | "actions";
+  slotPart: "left" | "actions";
 }
 
-const { slotPart = "left" } = Astro.props;
+const { slotPart } = Astro.props;
 ---
 
-{slotPart === "left" ? (
-  <div>
-    <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
-      Weblate Batch Localizer
-    </h1>
-    <p class="text-xs text-slate-400 mt-0.5">
-      Traducción paralela multi-LLM por proyecto, componente e idioma con
-      soporte fuzzy y revisiones
-    </p>
-  </div>
-) : (
-  <Fragment>
-    <button
-      id="weblateTestProvidersBtn"
-      type="button"
-      class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition"
-    >
-      Probar proveedores
-    </button>
-    <div
-      id="weblateStatusBadge"
-      class="text-xs font-mono px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 flex items-center gap-2"
-    >
-      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span>Listo</span>
+{slotPart === "left" && (
+  <div class="flex items-center gap-3">
+    <div>
+      <div class="flex items-center gap-2">
+        <h1 class="text-base font-bold text-white sm:text-lg">
+          Orquestador Weblate
+        </h1>
+        <span
+          id="wbHeaderHealthBadge"
+          class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900 px-2.5 py-0.5 text-[11px] font-medium text-slate-400"
+        >
+          <span
+            id="wbHealthDot"
+            class="h-2 w-2 rounded-full bg-slate-500"
+          ></span>
+          <span id="wbHealthText">Verificando...</span>
+        </span>
+      </div>
+      <p class="hidden text-xs text-slate-400 sm:block">
+        Gestión de proyectos, componentes, ejecución por lotes y telemetría
+      </p>
     </div>
-  </Fragment>
+  </div>
+)}
+
+{slotPart === "actions" && (
+  <div class="flex flex-wrap items-center gap-2">
+    <div class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900 px-2.5 py-1.5">
+      <label for="wbGlobalProviderSelect" class="text-[11px] text-slate-400">
+        Motor:
+      </label>
+      <select
+        id="wbGlobalProviderSelect"
+        class="bg-transparent text-xs font-medium text-emerald-300 focus:outline-none"
+      >
+        <option value="ollama" class="bg-slate-900">
+          Ollama
+        </option>
+      </select>
+    </div>
+
+    <div class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900 px-2.5 py-1.5">
+      <label for="wbGlobalModelSelect" class="text-[11px] text-slate-400">
+        Modelo:
+      </label>
+      <select
+        id="wbGlobalModelSelect"
+        class="max-w-[165px] bg-transparent text-xs font-medium text-slate-200 focus:outline-none"
+      >
+        <option value="" class="bg-slate-900">
+          Por defecto
+        </option>
+      </select>
+    </div>
+
+    <div class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900 px-2.5 py-1.5">
+      <label for="wbGlobalFilterSelect" class="text-[11px] text-slate-400">
+        Filtro:
+      </label>
+      <select
+        id="wbGlobalFilterSelect"
+        class="bg-transparent text-xs font-medium text-slate-200 focus:outline-none"
+      >
+        <option value="untranslated" class="bg-slate-900">
+          Sin traducir
+        </option>
+        <option value="unfinished" class="bg-slate-900">
+          Incompletas
+        </option>
+        <option value="fuzzy" class="bg-slate-900">
+          Necesitan revisión
+        </option>
+        <option value="suggestions" class="bg-slate-900">
+          Con sugerencias
+        </option>
+        <option value="unfinished_no_suggestions" class="bg-slate-900">
+          Sin sugerencias
+        </option>
+      </select>
+    </div>
+
+    <button
+      type="button"
+      id="wbBtnOpenNewProjectModal"
+      class="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-500"
+    >
+      + Nuevo Proyecto
+    </button>
+  </div>
 )}
