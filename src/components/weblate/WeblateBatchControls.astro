@@ -1,0 +1,223 @@
+---
+---
+
+<section class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-lg space-y-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-3 items-end">
+    <div class="lg:col-span-2">
+      <label
+        for="weblateProjectSelect"
+        class="block text-xs font-medium text-slate-400 mb-1.5"
+      >
+        Proyecto Weblate
+      </label>
+      <select
+        id="weblateProjectSelect"
+        class="dark-input w-full rounded-lg px-3 py-2 text-sm"
+      >
+        <option value="">Cargando proyectos...</option>
+      </select>
+    </div>
+
+    <div class="lg:col-span-2">
+      <label
+        for="weblateComponentSelect"
+        class="block text-xs font-medium text-slate-400 mb-1.5"
+      >
+        Componente
+      </label>
+      <select
+        id="weblateComponentSelect"
+        class="dark-input w-full rounded-lg px-3 py-2 text-sm"
+      >
+        <option value="">-</option>
+      </select>
+    </div>
+
+    <div>
+      <label
+        for="weblateLanguageSelect"
+        class="block text-xs font-medium text-slate-400 mb-1.5"
+      >
+        Idioma
+      </label>
+      <select
+        id="weblateLanguageSelect"
+        class="dark-input w-full rounded-lg px-3 py-2 text-sm"
+      >
+        <option value="">-</option>
+      </select>
+    </div>
+
+    <div>
+      <label
+        for="weblateStateFilterSelect"
+        class="block text-xs font-medium text-slate-400 mb-1.5"
+      >
+        Filtro estado
+      </label>
+      <select
+        id="weblateStateFilterSelect"
+        class="dark-input w-full rounded-lg px-3 py-2 text-sm"
+      >
+        <option value="todo" selected>
+          Pendientes + Fuzzy
+        </option>
+        <option value="untranslated">Solo sin traducir</option>
+        <option value="fuzzy">Solo fuzzy</option>
+      </select>
+    </div>
+
+    <div>
+      <label
+        for="weblateBatchLimitInput"
+        class="block text-xs font-medium text-slate-400 mb-1.5"
+      >
+        Lote
+      </label>
+      <input
+        id="weblateBatchLimitInput"
+        type="number"
+        min="1"
+        max="100"
+        value="10"
+        class="dark-input w-full rounded-lg px-3 py-2 text-sm"
+      />
+    </div>
+
+    <div>
+      <button
+        id="weblateFetchBatchBtn"
+        type="button"
+        class="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium text-sm px-4 py-2.5 rounded-lg transition shadow-lg shadow-emerald-950/50"
+      >
+        Obtener
+      </button>
+    </div>
+  </div>
+
+  <div class="pt-3 border-t border-slate-800/80 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+    <div class="lg:col-span-5 flex flex-wrap items-center gap-4">
+      <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-300 select-none">
+        <input
+          id="weblateParallelPoolCheckbox"
+          type="checkbox"
+          checked
+          class="dark-checkbox rounded"
+        />
+        <span>Pool paralelo activo</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-300 select-none">
+        <input
+          id="weblatePrioritizeComplexCheckbox"
+          type="checkbox"
+          checked
+          class="dark-checkbox rounded"
+        />
+        <span>Priorizar largos/plurales</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-300 select-none">
+        <input
+          id="weblateMarkAsTranslatedCheckbox"
+          type="checkbox"
+          checked
+          class="dark-checkbox rounded"
+        />
+        <span>Aprobar estado (no fuzzy)</span>
+      </label>
+    </div>
+
+    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-4 gap-3 items-center">
+      <div>
+        <label
+          for="weblateBaseProviderSelect"
+          class="block text-[11px] font-medium text-slate-400 mb-1"
+        >
+          LLM base
+        </label>
+        <select
+          id="weblateBaseProviderSelect"
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs"
+        >
+          <option value="ollama">Ollama Local</option>
+          <option value="gemini">Google AI Studio</option>
+          <option value="mistral">Mistral AI</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="deepseek">DeepSeek</option>
+        </select>
+      </div>
+      <div>
+        <label
+          for="weblateComplexProviderSelect"
+          class="block text-[11px] font-medium text-slate-400 mb-1"
+        >
+          LLM largos/plurales
+        </label>
+        <select
+          id="weblateComplexProviderSelect"
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs"
+        >
+          <option value="gemini" selected>
+            Google AI Studio
+          </option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="mistral">Mistral AI</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="ollama">Ollama Local</option>
+        </select>
+      </div>
+      <div>
+        <label
+          for="weblateLongThresholdInput"
+          class="block text-[11px] font-medium text-slate-400 mb-1"
+        >
+          Umbral largo (car.)
+        </label>
+        <input
+          id="weblateLongThresholdInput"
+          type="number"
+          min="40"
+          max="2000"
+          value="160"
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs"
+        />
+      </div>
+      <div>
+        <label
+          for="weblateSlowWarningInput"
+          class="block text-[11px] font-medium text-slate-400 mb-1"
+        >
+          Alerta lentitud (seg.)
+        </label>
+        <input
+          id="weblateSlowWarningInput"
+          type="number"
+          min="5"
+          max="120"
+          value="15"
+          class="dark-input w-full rounded-lg px-2.5 py-1.5 text-xs"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="weblateProgressSection"
+    class="hidden pt-3 border-t border-slate-800/80"
+  >
+    <div class="flex items-center justify-between text-xs mb-1.5">
+      <span id="weblateProgressLabel" class="text-slate-300 font-medium">
+        Traduciendo unidades de Weblate...
+      </span>
+      <span id="weblateProgressStats" class="font-mono text-emerald-400">
+        0 / 0 (0%)
+      </span>
+    </div>
+    <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+      <div
+        id="weblateProgressBarFill"
+        class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-400 transition-all duration-300"
+        style="width: 0%"
+      ></div>
+    </div>
+  </div>
+</section>

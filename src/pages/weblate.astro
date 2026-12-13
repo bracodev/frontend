@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import WeblateHeader from "../components/weblate/WeblateHeader.astro";
+import WeblateMetricsCards from "../components/weblate/WeblateMetricsCards.astro";
+import WeblateBatchControls from "../components/weblate/WeblateBatchControls.astro";
+import WeblateBatchToolbar from "../components/weblate/WeblateBatchToolbar.astro";
+import WeblateUnitsList from "../components/weblate/WeblateUnitsList.astro";
+import WeblateFloatingWidgets from "../components/weblate/WeblateFloatingWidgets.astro";
+---
+
+<BaseLayout title="Weblate Localizer • Multi-LLM Batch Translator">
+  <WeblateHeader slotPart="left" slot="header-left" />
+  <WeblateHeader slotPart="actions" slot="header-actions" />
+
+  <WeblateFloatingWidgets slot="floating-actions" />
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <WeblateMetricsCards />
+    <WeblateBatchControls />
+    <WeblateBatchToolbar />
+    <WeblateUnitsList />
+  </main>
+
+  <script>
+    import "../scripts/weblate/app";
+  </script>
+</BaseLayout>

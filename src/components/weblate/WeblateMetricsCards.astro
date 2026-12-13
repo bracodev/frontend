@@ -1,0 +1,55 @@
+---
+---
+
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+    <div>
+      <p class="text-xs font-medium text-slate-400">Unidades pendientes</p>
+      <p
+        id="weblatePendingUnitsMetric"
+        class="text-2xl font-bold text-white mt-1"
+      >
+        -
+      </p>
+      <p id="weblatePendingUnitsSubtext" class="text-xs text-slate-500 mt-0.5">
+        Esperando componente...
+      </p>
+    </div>
+    <button
+      id="weblateRefreshMetricsBtn"
+      type="button"
+      title="Actualizar estadísticas de Weblate"
+      class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs transition"
+    >
+      Actualizar
+    </button>
+  </div>
+
+  <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+    <p class="text-xs font-medium text-slate-400">
+      Unidades con revisión (Fuzzy)
+    </p>
+    <p
+      id="weblateFuzzyUnitsMetric"
+      class="text-2xl font-bold text-amber-400 mt-1"
+    >
+      -
+    </p>
+    <p id="weblateFuzzyUnitsSubtext" class="text-xs text-slate-500 mt-0.5">
+      Marcadas para revisión humana
+    </p>
+  </div>
+
+  <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+    <p class="text-xs font-medium text-slate-400">Progreso del componente</p>
+    <p
+      id="weblateProgressPercentMetric"
+      class="text-2xl font-bold text-emerald-400 mt-1"
+    >
+      -
+    </p>
+    <p id="weblateProgressSubtext" class="text-xs text-slate-500 mt-0.5">
+      Unidades totales del idioma
+    </p>
+  </div>
+</section>
