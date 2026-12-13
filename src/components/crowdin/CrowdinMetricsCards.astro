@@ -1,0 +1,44 @@
+---
+---
+
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+    <div>
+      <p class="text-xs font-medium text-slate-400">Cadenas traducidas hoy</p>
+      <p id="todayStringsMetric" class="text-2xl font-bold text-white mt-1">
+        -
+      </p>
+      <p id="todayStringsSubtext" class="text-xs text-slate-500 mt-0.5">
+        Esperando proyecto...
+      </p>
+    </div>
+    <button
+      id="refreshMetricsButton"
+      type="button"
+      title="Actualizar métricas"
+      class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs transition"
+    >
+      Actualizar
+    </button>
+  </div>
+
+  <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+    <p class="text-xs font-medium text-slate-400">Palabras traducidas hoy</p>
+    <p id="todayWordsMetric" class="text-2xl font-bold text-indigo-400 mt-1">
+      -
+    </p>
+    <p id="todayWordsSubtext" class="text-xs text-slate-500 mt-0.5">
+      Conteo de tus traducciones de hoy
+    </p>
+  </div>
+
+  <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+    <p class="text-xs font-medium text-slate-400">Progreso total del idioma</p>
+    <p id="totalStringsMetric" class="text-2xl font-bold text-emerald-400 mt-1">
+      -
+    </p>
+    <p id="totalStringsSubtext" class="text-xs text-slate-500 mt-0.5">
+      Cadenas totales del proyecto
+    </p>
+  </div>
+</section>

@@ -1,0 +1,433 @@
+---
+---
+
+<section
+  id="telemetrySection"
+  class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-lg space-y-5"
+>
+  <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-800 pb-4">
+    <div>
+      <h2 class="text-base font-bold text-white flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+        Historial de Ejecuciones, Tiempos y Consumo de Tokens (SQLite)
+      </h2>
+      <p class="text-xs text-slate-400 mt-0.5">
+        Haz clic en cualquier LLM para abrir sus estadísticas por período o en
+        cualquier fila de ciclo para ver su detalle.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <select
+        id="filterProviderSelect"
+        class="dark-input rounded-lg px-3 py-1.5 text-xs"
+      >
+        <option value="all">Todos los LLMs ejecutados</option>
+      </select>
+
+      <div class="flex items-center gap-1">
+        <input
+          id="filterDateInput"
+          type="date"
+          class="dark-input rounded-lg px-3 py-1.5 text-xs"
+        />
+        <button
+          id="clearDateFilterBtn"
+          type="button"
+          title="Ver todas las fechas"
+          class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs transition"
+        >
+          Todas
+        </button>
+      </div>
+
+      <select
+        id="filterProjectSelect"
+        class="dark-input rounded-lg px-3 py-1.5 text-xs"
+      >
+        <option value="all">Todos los proyectos</option>
+      </select>
+
+      <button
+        id="refreshTelemetryBtn"
+        type="button"
+        class="px-3 py-1.5 rounded-lg bg-indigo-600/80 hover:bg-indigo-600 text-white text-xs font-medium transition"
+      >
+        Filtrar
+      </button>
+    </div>
+  </div>
+
+  <div>
+    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+      LLMs con ejecuciones registradas (clic para inspeccionar estadísticas):
+    </p>
+    <div
+      id="executedLlmsBar"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"
+    ></div>
+  </div>
+
+  <div
+    id="llmDetailPanel"
+    class="hidden bg-slate-950/90 border border-indigo-500/40 rounded-xl p-4 space-y-4"
+  >
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800 pb-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span
+            id="detailLlmBadge"
+            class="px-2 py-0.5 rounded bg-indigo-950 border border-indigo-700 text-indigo-300 font-mono text-xs font-bold"
+          >
+            LLM
+          </span>
+          <h3 id="detailLlmTitle" class="text-sm font-bold text-white">
+            Estadísticas del proveedor
+          </h3>
+        </div>
+        <p id="detailLlmSubtitle" class="text-xs text-slate-400 mt-0.5">
+          Resumen de uso acumulado
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-lg bg-slate-900 border border-slate-700 p-0.5">
+          <button
+            id="detailModeTotalBtn"
+            type="button"
+            class="px-3 py-1 rounded-md text-xs font-medium bg-indigo-600 text-white transition"
+          >
+            Total
+          </button>
+          <button
+            id="detailModeRangeBtn"
+            type="button"
+            class="px-3 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white transition"
+          >
+            Rango de fechas
+          </button>
+        </div>
+
+        <div id="detailRangeInputs" class="hidden flex items-center gap-1.5">
+          <input
+            id="detailStartDateInput"
+            type="date"
+            class="dark-input rounded-lg px-2.5 py-1 text-xs"
+          />
+          <span class="text-xs text-slate-500">a</span>
+          <input
+            id="detailEndDateInput"
+            type="date"
+            class="dark-input rounded-lg px-2.5 py-1 text-xs"
+          />
+          <button
+            id="detailApplyRangeBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition"
+          >
+            Aplicar
+          </button>
+        </div>
+
+        <button
+          id="closeLlmDetailBtn"
+          type="button"
+          class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs transition"
+        >
+          Cerrar
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Ciclos activos</p>
+        <p
+          id="detailCyclesValue"
+          class="text-base font-bold font-mono text-white mt-0.5"
+        >
+          0
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Cadenas traducidas</p>
+        <p
+          id="detailTranslationsValue"
+          class="text-base font-bold font-mono text-emerald-400 mt-0.5"
+        >
+          0
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Caracteres</p>
+        <p
+          id="detailCharactersValue"
+          class="text-base font-bold font-mono text-cyan-300 mt-0.5"
+        >
+          0
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Tokens In / Out</p>
+        <p
+          id="detailInOutTokensValue"
+          class="text-sm font-bold font-mono text-sky-300 mt-1"
+        >
+          0 / 0
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Tokens Totales</p>
+        <p
+          id="detailTotalTokensValue"
+          class="text-base font-bold font-mono text-amber-300 mt-0.5"
+        >
+          0
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Tiempo (Total / Prom.)</p>
+        <p
+          id="detailDurationValue"
+          class="text-sm font-bold font-mono text-rose-300 mt-1"
+        >
+          0s / 0s
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-4 bg-slate-900/80 border border-slate-800 rounded-lg p-3">
+        <p class="text-xs font-semibold text-slate-300 mb-2">
+          Desglose por modelo usado
+        </p>
+        <div id="detailModelsList" class="space-y-2 text-xs"></div>
+      </div>
+
+      <div class="lg:col-span-8 bg-slate-900/80 border border-slate-800 rounded-lg p-3 overflow-x-auto">
+        <p class="text-xs font-semibold text-slate-300 mb-2">
+          Últimos ciclos donde participó este LLM
+        </p>
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+              <th class="py-1.5 pr-3">Ciclo / Fecha</th>
+              <th class="py-1.5 px-3">Modelo</th>
+              <th class="py-1.5 px-3 text-right">Cadenas</th>
+              <th class="py-1.5 px-3 text-right">Caracteres</th>
+              <th class="py-1.5 px-3 text-right">Tokens</th>
+              <th class="py-1.5 pl-3 text-right">Duración</th>
+            </tr>
+          </thead>
+          <tbody
+            id="detailCyclesTableBody"
+            class="divide-y divide-slate-800/60"
+          ></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="cycleDetailPanel"
+    class="hidden bg-slate-950/90 border border-emerald-500/40 rounded-xl p-4 space-y-4"
+  >
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800 pb-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span
+            id="cycleDetailBadge"
+            class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-emerald-300 font-mono text-xs font-bold"
+          >
+            Ciclo #0
+          </span>
+          <h3 id="cycleDetailTitle" class="text-sm font-bold text-white">
+            Detalle del ciclo de traducción
+          </h3>
+        </div>
+        <p id="cycleDetailSubtitle" class="text-xs text-slate-400 mt-0.5">
+          Proyecto, idioma y fecha de ejecución
+        </p>
+      </div>
+      <button
+        id="closeCycleDetailBtn"
+        type="button"
+        class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs transition self-start sm:self-auto"
+      >
+        Cerrar detalle
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Cadenas procesadas</p>
+        <p
+          id="cycleDetailTranslations"
+          class="text-base font-bold font-mono text-emerald-400 mt-0.5"
+        >
+          0
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Caracteres enviados</p>
+        <p
+          id="cycleDetailCharacters"
+          class="text-base font-bold font-mono text-cyan-300 mt-0.5"
+        >
+          0
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Tokens Entrada</p>
+        <p
+          id="cycleDetailPromptTokens"
+          class="text-base font-bold font-mono text-sky-300 mt-0.5"
+        >
+          0
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Tokens Salida</p>
+        <p
+          id="cycleDetailCompletionTokens"
+          class="text-base font-bold font-mono text-purple-300 mt-0.5"
+        >
+          0
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Tokens Totales</p>
+        <p
+          id="cycleDetailTotalTokens"
+          class="text-base font-bold font-mono text-amber-300 mt-0.5"
+        >
+          0
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+        <p class="text-[11px] text-slate-400">Duración acumulada</p>
+        <p
+          id="cycleDetailDuration"
+          class="text-base font-bold font-mono text-rose-300 mt-0.5"
+        >
+          0s
+        </p>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto bg-slate-900/80 border border-slate-800 rounded-lg">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+            <th class="px-3 py-2">Proveedor LLM</th>
+            <th class="px-3 py-2">Modelo</th>
+            <th class="px-3 py-2 text-right">Cadenas</th>
+            <th class="px-3 py-2 text-right">Caracteres</th>
+            <th class="px-3 py-2 text-right">Tokens In</th>
+            <th class="px-3 py-2 text-right">Tokens Out</th>
+            <th class="px-3 py-2 text-right">Tokens Totales</th>
+            <th class="px-3 py-2 text-right">Tiempo</th>
+          </tr>
+        </thead>
+        <tbody
+          id="cycleDetailBreakdownBody"
+          class="divide-y divide-slate-800/60"
+        ></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+    <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3">
+      <p class="text-[11px] text-slate-400">Ciclos filtrados</p>
+      <p
+        id="summaryCyclesCount"
+        class="text-lg font-bold font-mono text-white mt-0.5"
+      >
+        0
+      </p>
+    </div>
+    <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3">
+      <p class="text-[11px] text-slate-400">Cadenas traducidas</p>
+      <p
+        id="summaryTranslationsCount"
+        class="text-lg font-bold font-mono text-emerald-400 mt-0.5"
+      >
+        0
+      </p>
+    </div>
+    <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3">
+      <p class="text-[11px] text-slate-400">Caracteres enviados</p>
+      <p
+        id="summaryCharactersCount"
+        class="text-lg font-bold font-mono text-cyan-300 mt-0.5"
+      >
+        0
+      </p>
+    </div>
+    <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3">
+      <p class="text-[11px] text-slate-400">Tokens Entrada</p>
+      <p
+        id="summaryPromptTokens"
+        class="text-lg font-bold font-mono text-sky-300 mt-0.5"
+      >
+        0
+      </p>
+    </div>
+    <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3">
+      <p class="text-[11px] text-slate-400">Tokens Salida</p>
+      <p
+        id="summaryCompletionTokens"
+        class="text-lg font-bold font-mono text-purple-300 mt-0.5"
+      >
+        0
+      </p>
+    </div>
+    <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3">
+      <p class="text-[11px] text-slate-400">Tokens Totales</p>
+      <p
+        id="summaryTotalTokens"
+        class="text-lg font-bold font-mono text-amber-300 mt-0.5"
+      >
+        0
+      </p>
+    </div>
+    <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3">
+      <p class="text-[11px] text-slate-400">Tiempo total</p>
+      <p
+        id="summaryTotalDuration"
+        class="text-lg font-bold font-mono text-rose-300 mt-0.5"
+      >
+        0s
+      </p>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto border border-slate-800 rounded-xl">
+    <table class="w-full text-left border-collapse text-xs">
+      <thead>
+        <tr class="bg-slate-950 border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+          <th class="px-3 py-3">Ciclo</th>
+          <th class="px-3 py-3">Fecha</th>
+          <th class="px-3 py-3">Proyecto / Idioma</th>
+          <th class="px-3 py-3">LLMs participantes</th>
+          <th class="px-3 py-3 text-right">Cadenas</th>
+          <th class="px-3 py-3 text-right">Caracteres</th>
+          <th class="px-3 py-3 text-right">Tokens Totales</th>
+          <th class="px-3 py-3 text-right">Tiempo</th>
+          <th class="px-3 py-3 text-center">Acción</th>
+        </tr>
+      </thead>
+      <tbody
+        id="telemetryTableBody"
+        class="divide-y divide-slate-800/80 bg-slate-900/40"
+      >
+        <tr>
+          <td colspan="9" class="px-4 py-8 text-center text-slate-500">
+            Cargando registros de ciclos...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

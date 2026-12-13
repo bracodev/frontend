@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CrowdinHeader from "../components/crowdin/CrowdinHeader.astro";
+import CrowdinProvidersBar from "../components/crowdin/CrowdinProvidersBar.astro";
+import CrowdinMetricsCards from "../components/crowdin/CrowdinMetricsCards.astro";
+import CrowdinBatchControls from "../components/crowdin/CrowdinBatchControls.astro";
+import CrowdinBatchToolbar from "../components/crowdin/CrowdinBatchToolbar.astro";
+import CrowdinStringsList from "../components/crowdin/CrowdinStringsList.astro";
+import CrowdinTelemetrySection from "../components/crowdin/CrowdinTelemetrySection.astro";
+import CrowdinFloatingWidgets from "../components/crowdin/CrowdinFloatingWidgets.astro";
+---
+
+<BaseLayout title="Crowdin Localizer • Multi-LLM Batch Translator">
+  <CrowdinHeader slotPart="left" slot="header-left" />
+  <CrowdinHeader slotPart="actions" slot="header-actions" />
+
+  <CrowdinFloatingWidgets mode="modal" slot="floating-widgets" />
+  <CrowdinFloatingWidgets mode="action" slot="floating-actions" />
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <CrowdinProvidersBar />
+    <CrowdinMetricsCards />
+    <CrowdinBatchControls />
+    <CrowdinBatchToolbar />
+    <CrowdinStringsList />
+    <CrowdinTelemetrySection />
+  </main>
+
+  <script>
+    import "../scripts/crowdin/app";
+  </script>
+</BaseLayout>
