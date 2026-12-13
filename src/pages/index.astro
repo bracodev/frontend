@@ -1,11 +1,24 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DashboardHeader from "../components/dashboard/DashboardHeader.astro";
+import DashboardOverviewCards from "../components/dashboard/DashboardOverviewCards.astro";
+import DashboardPlatformsGrid from "../components/dashboard/DashboardPlatformsGrid.astro";
+import DashboardProvidersHealth from "../components/dashboard/DashboardProvidersHealth.astro";
+import DashboardRecentCycles from "../components/dashboard/DashboardRecentCycles.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Dashboard • AI Multi-LLM Localizer">
+  <DashboardHeader slotPart="left" slot="header-left" />
+  <DashboardHeader slotPart="actions" slot="header-actions" />
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <DashboardOverviewCards />
+    <DashboardPlatformsGrid />
+    <DashboardProvidersHealth />
+    <DashboardRecentCycles />
+  </main>
+
+  <script>
+    import "../scripts/dashboard/app";
+  </script>
+</BaseLayout>

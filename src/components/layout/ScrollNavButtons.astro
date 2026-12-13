@@ -1,0 +1,48 @@
+---
+---
+
+<div class="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+  <slot />
+
+  <button
+    id="goToTopButton"
+    type="button"
+    title="Subir al inicio"
+    class="hidden w-10 h-10 rounded-full bg-slate-900/95 hover:bg-indigo-600 border border-slate-700 hover:border-indigo-500 text-slate-200 hover:text-white shadow-xl flex items-center justify-center transition"
+  >
+    <svg
+      class="w-4 h-4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M5 15l7-7 7 7"
+      ></path>
+    </svg>
+  </button>
+
+  <button
+    id="goToDownButton"
+    type="button"
+    title="Bajar al historial y consumo"
+    class="w-10 h-10 rounded-full bg-slate-900/95 hover:bg-indigo-600 border border-slate-700 hover:border-indigo-500 text-slate-200 hover:text-white shadow-xl flex items-center justify-center transition"
+  >
+    <svg
+      class="w-4 h-4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M19 9l-7 7-7-7"
+      ></path>
+    </svg>
+  </button>
+</div>
